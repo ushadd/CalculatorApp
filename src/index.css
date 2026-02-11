@@ -1,0 +1,104 @@
+/* index.css */
+
+:root {
+  --ios-bg: #000000;
+  --ios-num-bg: #333333;
+  --ios-op-bg: #f1a33c;
+  --ios-func-bg: #a5a5a5;
+}
+
+/* 1. Fix the body to prevent page scrolling */
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #1c1c1e;
+  overflow: hidden; /* Disables window scrolling */
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+}
+
+/* 2. Scale the container based on screen height (vh) */
+.calc-container {
+  width: 90vw;
+  max-width: 340px;
+  height: 85vh; /* Fits within 85% of the window height */
+  max-height: 700px;
+  background-color: var(--ios-bg);
+  padding: 15px;
+  border-radius: 35px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* 3. Make the screen section flexible */
+.calc-screen {
+  flex: 1; /* Takes up remaining space */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 10px 15px;
+  min-height: 0; /* Prevents overflow in flexbox */
+}
+
+.calc-equation {
+  color: #888;
+  font-size: 1rem;
+  margin-bottom: 5px;
+}
+
+.calc-display {
+  color: #fff;
+  /* Scales font based on container size */
+  font-size: clamp(2rem, 12vh, 4.5rem);
+  font-weight: 300;
+  word-wrap: break-word;
+  text-align: right;
+}
+
+/* 4. The Grid: Using 'vmin' ensures buttons stay circular */
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.calc-btn {
+  border: none;
+  outline: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Buttons size relative to viewport to avoid overflow */
+  font-size: clamp(1rem, 4vh, 1.8rem);
+  cursor: pointer;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background-color: var(--ios-num-bg);
+  color: #fff;
+  transition: opacity 0.1s;
+}
+
+.calc-btn:active {
+  opacity: 0.6;
+}
+
+/* Styling for special buttons */
+.span-two {
+  grid-column: span 2;
+  aspect-ratio: auto; /* Overrides circle for the pill shape */
+  border-radius: 50px;
+  background-color: var(--ios-func-bg);
+  color: #000;
+}
+
+.op-btn, .eq-btn {
+  background-color: var(--ios-op-bg);
+  color: white;
+}
